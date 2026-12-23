@@ -630,7 +630,7 @@ input::placeholder,textarea::placeholder{color:#9A9189}
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbwl_DbKYgCw8atep7-X-LMIe4qe6t5TgzhsVusMZkmU-olWhtLuXst9HWcVM8nOHMRg/exec';
-const WHATSAPP = '5585988716021';
+const WHATSAPP = '5585996441632';
 const $ = id => document.getElementById(id);
 let sessao = null, solicitacoes = [], filtro = null;
 
@@ -929,7 +929,7 @@ function renderMei(f,c){
     '<p class="th-sub" style="margin-top:-6px">As marcas na barra mostram 70% e 90% do limite, quando avisamos você por e-mail.</p>'+
     '<p class="th-msg">'+msg+'</p>';
   const sub=[];
-  if(m.proporcional) sub.push('Como a empresa abriu em '+compLongo(f.inicio)+', o limite deste ano é proporcional: R$ 6.750 por mês de atividade.');
+  if(m.proporcional) sub.push('Como a empresa abriu em '+compLongo(f.inicio)+', o limite deste ano é proporcional: '+fmtMoeda(m.limite/(13-Number(f.inicio.slice(5,7))))+' por mês de atividade.');
   if(m.projecao) sub.push('No ritmo atual, você fecha '+m.ano+' em cerca de '+fmtMoeda(m.projecao)+' ('+Math.round(m.pctProjecao)+'% do limite).');
   if(pct>=100) sub.push('Se passar até 20% do limite, você vira ME a partir de janeiro. Acima de 20%, a mudança volta para janeiro deste ano.');
   sub.forEach(t=>{ const p=document.createElement('p'); p.className='th-sub'; p.textContent=t; card.append(p); });
