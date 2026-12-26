@@ -475,7 +475,7 @@ body:not(.app) .wrap{max-width:452px;padding:calc(clamp(34px,8vh,76px) + env(saf
 body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;width:100%;height:38vh;z-index:0;pointer-events:none}
 #telaAcesso{flex:1;gap:0}
 .lg-marca{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;margin-bottom:clamp(30px,6vh,54px)}
-.lg-marca .logo{width:50px;height:58px;flex:none}
+.lg-marca .logo{width:54px;height:69px;flex:none;filter:drop-shadow(0 5px 8px rgba(138,42,16,.26))}
 .lg-marca b{display:block;font:800 33px/.98 var(--f-head);letter-spacing:-.04em;color:#1D1B19}
 .lg-marca b span{display:block;color:var(--orange)}
 #telaAcesso .tabs{display:flex;gap:24px;background:none;border:0;border-radius:0;padding:0;margin-bottom:26px}
@@ -498,6 +498,7 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
 #telaAcesso .link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #telaAcesso #txtEsqueci{font-size:14px;line-height:1.5;color:#4A443F;margin-top:-10px}
 .lg-pe{margin-top:auto;padding-top:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.lg-emp{margin:12px 0 0;padding-top:12px;border-top:1px solid #DCCBBB;font-size:12.5px;line-height:1.5;color:#5E554E}
 .lg-pe b{display:block;color:#35312D;font-weight:700}
 .lg-pe a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:14px;color:#1F7A4D;text-decoration:none}
 .lg-pe a svg{width:19px;height:19px;fill:currentColor}
@@ -507,7 +508,7 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
 <body>
 <header class="brandbar">
   <div class="in">
-    <a class="brand" href="https://menucontabil.net.br/" target="_blank" rel="noopener" aria-label="Menu Contabilidade"><svg class="logo" viewBox="-24 0 216 215" aria-hidden="true"><path d="M0 26a26 26 0 0 1 26-26h116a26 26 0 0 1 26 26v171l-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18L0 197z" fill="#E4572E"/><polyline points="25,140 25,64 60,108 95,64 98,98" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,128 94,150 144,97" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>menu <span>contabilidade</span></b><small>Área do Cliente</small></span></a>
+    <a class="brand" href="https://menucontabil.net.br/" target="_blank" rel="noopener" aria-label="Menu Contabilidade"><img class="logo" src="logo.svg" alt="" width="30" height="38"><span><b>menu <span>contabilidade</span></b><small>Área do Cliente</small></span></a>
     <a class="wa-mini" id="waTop" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
@@ -519,7 +520,7 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
 
   <!-- Acesso -->
   <section class="sec" id="telaAcesso">
-    <a class="lg-marca" href="https://menucontabil.net.br/" target="_blank" rel="noopener" aria-label="Menu Contabilidade, abrir o site"><svg class="logo" viewBox="-24 0 216 215" aria-hidden="true"><path d="M0 26a26 26 0 0 1 26-26h116a26 26 0 0 1 26 26v171l-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18L0 197z" fill="#E4572E"/><polyline points="25,140 25,64 60,108 95,64 98,98" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,128 94,150 144,97" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg><b>menu<span>contabilidade</span></b></a>
+    <a class="lg-marca" href="https://menucontabil.net.br/" target="_blank" rel="noopener" aria-label="Menu Contabilidade, abrir o site"><img class="logo" src="logo.svg" alt="" width="30" height="38"><b>menu<span>contabilidade</span></b></a>
     <div>
       <div class="tabs" role="tablist">
         <button role="tab" id="tabEntrar" aria-selected="true">Login</button>
@@ -553,6 +554,7 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
       </form>
     </div>
     <div class="lg-pe"><span><b>Contabilidade para Food Service</b>Roberto Brandão · CRC/CE 30161/O-7</span><a id="waLogin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a></div>
+    <p class="lg-emp">Menu Contabil Ltda · CNPJ 70.510.137/0001-71<br>Rua Paurillo Barroso, 670 B, Mondubim<br>Fortaleza/CE · CEP 60712-122</p>
   </section>
 
   <!-- Painel do cliente -->
@@ -720,7 +722,7 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
         <a class="bl" id="waAction" href="#" target="_blank" rel="noopener"><span class="cx vrd"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3.5 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.3 1.6 2 3.3 3.6 3.6l1-1 1.6.8-.4 1.3c-1.9.5-4.6-1.3-5.8-3.2l-.5-1 1.2-.6z"/></svg></span><span class="tx"><b>Falar com o escritório</b><small>Atendimento pelo WhatsApp</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
       </div>
       <button class="btn ghost" id="btnSair" type="button">Sair da minha conta</button>
-      <p class="fine" style="text-align:center">Menu Contabilidade · Roberto Brandão · CRC/CE 30161/O-7</p>
+      <p class="fine" style="text-align:center">Menu Contabilidade · Roberto Brandão · CRC/CE 30161/O-7<br>Menu Contabil Ltda · CNPJ 70.510.137/0001-71<br>Rua Paurillo Barroso, 670 B, Mondubim<br>Fortaleza/CE · CEP 60712-122</p>
     </div>
 
     <nav class="tabbar" id="tabbar" aria-label="Seções do app">
@@ -733,8 +735,8 @@ body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;wi
 </main>
 
 <footer class="foot">
-  <div class="brand" aria-label="Menu Contabilidade"><svg class="logo" viewBox="-24 0 216 215" aria-hidden="true"><path d="M0 26a26 26 0 0 1 26-26h116a26 26 0 0 1 26 26v171l-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18L0 197z" fill="#E4572E"/><polyline points="25,140 25,64 60,108 95,64 98,98" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,128 94,150 144,97" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>menu <span>contabilidade</span></b><small>Contabilidade para Food Service</small></span></div>
-  <p>Fortaleza/CE · <a href="https://menucontabil.net.br/" target="_blank" rel="noopener">menucontabil.net.br</a> · <a href="https://www.instagram.com/menucontabil_/" target="_blank" rel="noopener">@menucontabil_</a></p>
+  <div class="brand" aria-label="Menu Contabilidade"><img class="logo" src="logo.svg" alt="" width="30" height="38"><span><b>menu <span>contabilidade</span></b><small>Contabilidade para Food Service</small></span></div>
+  <p>Fortaleza/CE · <a href="https://menucontabil.net.br/" target="_blank" rel="noopener">menucontabil.net.br</a> · <a href="https://www.instagram.com/menucontabil/" target="_blank" rel="noopener">@menucontabil</a></p>
 </footer>
 
 <a class="fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Fale com o contador no WhatsApp">

@@ -31,7 +31,7 @@ a{color:var(--peach)}
 .top{background:var(--cream);border-bottom:5px solid var(--orange);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .top .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand svg{width:28px;height:36px;flex:none}
+.brand .logo{width:28px;height:36px;flex:none}
 .brand b{display:block;font:800 18px var(--f);letter-spacing:-.03em;color:#1D1B19;line-height:1.1;white-space:nowrap}
 .brand b span{color:var(--orange)}
 .brand small{display:block;font:600 10.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#6A5D55}
@@ -179,7 +179,7 @@ details.ct[open] summary{margin-bottom:8px}
 <header class="top">
   <div class="in">
     <div class="brand">
-      <svg viewBox="-24 0 216 215" aria-hidden="true"><path d="M0 26a26 26 0 0 1 26-26h116a26 26 0 0 1 26 26v171l-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18L0 197z" fill="#E4572E"/><polyline points="25,140 25,64 60,108 95,64 98,98" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,128 94,150 144,97" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img class="logo" src="logo.svg" alt="" width="28" height="36">
       <span><b>menu <span>contabilidade</span></b><small>Painel do escritório</small></span>
     </div>
     <div class="who" id="who" hidden><span id="whoNome"></span><button id="btnSair" type="button">Sair</button></div>
