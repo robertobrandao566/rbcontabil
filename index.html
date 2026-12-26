@@ -417,6 +417,53 @@ input::placeholder,textarea::placeholder{color:#9A9189}
 .pagar{border-top-style:solid}
 
 .fab{background:#1FA855;color:#FFFFFF;font-weight:600;border-radius:10px;padding:11px 14px;box-shadow:0 4px 14px rgba(29,27,25,.22)}
+
+/* ===== v9 · abas e blocos ===== */
+#telaPainel{display:block}
+.pg{display:none}
+.pg.on{display:flex;flex-direction:column;gap:20px}
+body.app{padding-bottom:84px}
+body.app .fab{display:none}
+body.app .foot{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px -18px rgba(29,27,25,.5)}
+.tabbar button{flex:1;border:0;background:none;padding:10px 0 11px;display:grid;justify-items:center;gap:4px;color:var(--muted);font:600 11px/1 var(--f-body);position:relative;cursor:pointer}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--orange)}
+.tabbar .pin{position:absolute;top:6px;right:50%;margin-right:-17px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:2px solid var(--panel)}
+.estado{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--wait);margin-top:10px}
+.estado i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block;flex:none}
+.estado.ok{color:var(--ok)}
+.vcard{border-radius:16px;background:var(--navy);padding:16px}
+.vcard .et{font-size:11px;font-weight:700;color:#C9C2BA;letter-spacing:.05em}
+.vcard .l{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.vcard .vl{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.05;color:#fff}
+.vcard.leve .vl{font-size:19px;line-height:1.25}
+.vcard .pz{font-size:12px;color:#C9C2BA;text-align:right;line-height:1.35;flex:none}
+.vcard .btn{margin-top:14px;width:100%}
+.vcard .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.pergunta{font:800 19px/1.25 var(--f-head);color:var(--white);letter-spacing:-.02em;margin:0}
+.blocos{display:flex;flex-direction:column;gap:10px}
+.bl{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.bl:hover{border-color:#CFC7BF}
+.bl .cx{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.bl .cx svg{width:20px;height:20px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bl .cx.lar{background:#FBE8E1}.bl .cx.lar svg{stroke:var(--peach)}
+.bl .cx.azl{background:#E4ECF6}.bl .cx.azl svg{stroke:var(--run)}
+.bl .cx.vrd{background:#E3F1E9}.bl .cx.vrd svg{stroke:var(--ok)}
+.bl .cx.cza{background:var(--panel-2)}.bl .cx.cza svg{stroke:var(--white)}
+.bl .tx{min-width:0;flex:1}
+.bl b{display:block;font:700 15px/1.3 var(--f-head);color:var(--white);letter-spacing:-.01em}
+.bl small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.bl .fim{margin-left:auto;display:flex;align-items:center;gap:9px;flex:none}
+.bl .pend{font-size:11px;font-weight:800;color:#fff;background:var(--orange);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.bl .pend.ok{background:var(--ok)}
+.bl .chv{width:18px;height:18px;stroke:#B8B0A8;fill:none;stroke-width:2;flex:none}
+.volta{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 0;font:700 14px var(--f-body);color:var(--orange);cursor:pointer}
+.volta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bloco-tit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.bloco-tit b{font:700 16px var(--f-head);color:var(--white);letter-spacing:-.01em}
+.bloco-tit small{font-size:12.5px;color:var(--muted);text-align:right}
+.sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -469,139 +516,55 @@ input::placeholder,textarea::placeholder{color:#9A9189}
   </section>
 
   <!-- Painel do cliente -->
-  <div id="telaPainel" hidden style="display:flex;flex-direction:column;gap:26px">
-    <section class="hello">
-      <span class="eyebrow">Área do cliente</span>
-      <h1 id="pNome"></h1>
-      <div class="row"><span id="pCnpj"></span><span class="tag" id="pTipo"></span><button class="out" id="btnSair">Sair</button></div>
-    </section>
+  <div id="telaPainel" hidden>
 
-    <!-- Instalar o app -->
-    <div class="install" id="cardInstalar" hidden>
-      <img src="icon-192.png" alt="">
-      <div><b class="tt">Tenha o app na tela do celular</b><p id="instTexto">Abra com um toque, como um aplicativo.</p></div>
-      <button class="x" type="button" id="instFechar" aria-label="Fechar">×</button>
-      <div class="acts" id="instAcoes"><button class="btn primary" type="button" id="btnInstalar">Instalar o app</button></div>
-      <ol id="instIos" hidden>
-        <li>Toque em <b>Compartilhar</b> <svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg> na barra do Safari.</li>
-        <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
-        <li>Toque em <b>Adicionar</b>. Pronto!</li>
-      </ol>
+    <!-- ===== Início ===== -->
+    <div class="pg on" id="pgInicio">
+      <section class="hello">
+        <span class="eyebrow">Área do cliente</span>
+        <h1 id="pNome"></h1>
+        <div class="row"><span id="pCnpj"></span><span class="tag" id="pTipo"></span></div>
+        <div class="estado" id="estadoMes" hidden><i></i><span id="estadoTxt"></span></div>
+      </section>
+
+      <div class="install" id="cardInstalar" hidden>
+        <img src="icon-192.png" alt="">
+        <div><b class="tt">Tenha o app na tela do celular</b><p id="instTexto">Abra com um toque, como um aplicativo.</p></div>
+        <button class="x" type="button" id="instFechar" aria-label="Fechar">×</button>
+        <div class="acts" id="instAcoes"><button class="btn primary" type="button" id="btnInstalar">Instalar o app</button></div>
+        <ol id="instIos" hidden>
+          <li>Toque em <b>Compartilhar</b> <svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg> na barra do Safari.</li>
+          <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+          <li>Toque em <b>Adicionar</b>. Pronto!</li>
+        </ol>
+      </div>
+
+      <div class="vcard" id="vcard" hidden>
+        <span class="et" id="vcEt">PRÓXIMA GUIA</span>
+        <div class="l"><span class="vl" id="vcVal"></span><span class="pz" id="vcPz"></span></div>
+        <button class="btn primary" type="button" id="vcBtn" hidden>Baixar a guia</button>
+      </div>
+
+      <h2 class="pergunta">Por onde quer começar?</h2>
+      <div class="blocos">
+        <button class="bl" type="button" data-ir="pgDocs"><span class="cx lar"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span><span class="tx"><b>Enviar documentos</b><small id="blEnvSub">Notas, extratos e comprovantes</small></span><span class="fim"><span class="pend" data-badge="Ck" hidden></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgMes"><span class="cx azl"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tx"><b>Como vai o mês</b><small data-sub="Fat">Faturamento, impostos e limite</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgFer"><span class="cx cza"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="tx"><b>Ferramentas de gestão</b><small>Ficha técnica, CMV e preço no iFood</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgSol"><span class="cx vrd"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><span class="tx"><b>Pedir alguma coisa</b><small data-sub="Sol">Guias, certidões, notas e dúvidas</small></span><span class="fim"><span class="pend" data-badge="Sol" hidden></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      </div>
     </div>
 
-    <nav class="ac-lista" aria-label="Seções da sua área">
-    <!-- Próximos vencimentos -->
-    <section class="ac" id="acVenc">
-      <button class="ac-btn" type="button" id="acVencBtn" aria-expanded="false" aria-controls="acVencBody"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="ac-t"><b>Próximos vencimentos</b><small id="acVencSub">Carregando…</small></span><span class="ac-badge" id="acVencBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acVencBody" hidden>
-        <div class="card">
-          <div class="next" id="proximo"></div>
-          <ul class="duelist" id="listaVenc"></ul>
-          <p class="fine" id="vencNota">Datas ajustadas para fins de semana. Feriados não considerados.</p>
-        </div>
-      </div>
-    </section>
+    <!-- ===== Documentos ===== -->
+    <div class="pg" id="pgDocs">
+      <h2 class="pergunta">Documentos</h2>
 
-    <!-- Documentos do mês -->
-    <section class="ac" id="secCk" hidden>
-      <button class="ac-btn" type="button" id="acCkBtn" aria-expanded="false" aria-controls="acCkBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></span><span class="ac-t"><b id="tCk">Documentos do mês</b><small id="acCkSub"><span id="ckPrazo"></span></small></span><span class="ac-badge" id="acCkBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acCkBody" hidden>
+      <section id="secCk" hidden>
+        <div class="bloco-tit"><b id="tCk">Documentos do mês</b><small data-sub="Ck"><span id="ckPrazo"></span></small></div>
         <div class="card" id="ckCard"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Guias -->
-    <section class="ac" id="acGuias">
-      <button class="ac-btn" type="button" id="acGuiasBtn" aria-expanded="false" aria-controls="acGuiasBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="ac-t"><b>Guias para pagar</b><small id="acGuiasSub">Carregando…</small></span><span class="ac-badge" id="acGuiasBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acGuiasBody" hidden>
-        <div class="total" id="gTotal" hidden></div>
-        <ul class="guias" id="listaGuias"><li><p class="empty">Carregando…</p></li></ul>
-        <details class="pagas" id="gPagas" hidden><summary id="gPagasTit">Guias pagas</summary><ul class="guias" id="listaPagas"></ul></details>
-        <button class="btn" id="btnDas" type="button" hidden>Emitir o DAS no PGMEI</button>
-        <div class="card" id="secDas" hidden>
-          <span class="eyebrow">Guia do MEI</span>
-          <ol class="steps">
-        <li>Toque em <b>Copiar CNPJ</b>.</li>
-        <li>Toque em <b>Abrir PGMEI</b> e cole o CNPJ na tela da Receita.</li>
-        <li>Escolha <b>Emitir Guia de Pagamento (DAS)</b>, marque o mês e gere a guia.</li>
-      </ol>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <button class="btn" id="btnCopiar" type="button">Copiar CNPJ</button>
-        <a class="btn primary" href="https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/pgmei.app/Identificacao" target="_blank" rel="noopener">Abrir PGMEI</a>
-      </div>
-      <p class="quote">Meses atrasados podem sair numa guia só. Na dúvida, fale com a gente antes de pagar.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Faturamento (termômetro do MEI / painel do Simples) -->
-    <section class="ac" id="secFat" hidden>
-      <button class="ac-btn" type="button" id="acFatBtn" aria-expanded="false" aria-controls="acFatBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="ac-t"><b id="tFat">Seu faturamento</b><small id="acFatSub"></small></span><span class="ac-badge" id="acFatBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acFatBody" hidden>
-        <span id="fEyebrow" hidden></span>
-        <div id="fCorpo" style="display:flex;flex-direction:column;gap:12px"></div>
-      </div>
-    </section>
-
-    <!-- Raio-X de custos -->
-    <section class="ac" id="acCustos">
-      <a class="ac-btn" href="custos.html" style="text-decoration:none"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg></span><span class="ac-t"><b>Raio-X de custos</b><small>Veja quanto sobra de cada R$ 100 que você vende</small></span><svg class="ac-chev" viewBox="0 0 24 24" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-    </section>
-
-    <!-- Ferramentas -->
-    <section class="ac" id="acFer">
-      <button class="ac-btn" type="button" id="acFerBtn" aria-expanded="false" aria-controls="acFerBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="ac-t"><b>Ferramentas de gestão</b><small id="acFerSub">Ficha técnica, CMV e preço no iFood</small></span><span class="ac-badge" id="acFerBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acFerBody" hidden>
-        <div class="tools">
-          <a class="tool" href="ferramentas.html#cmv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>Ficha técnica e CMV</b><small>Quanto custa cada prato e qual preço garante a sua margem</small></a>
-          <a class="tool" href="ferramentas.html#ifood"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h13l-1.5 9H5z"/><path d="M16 9h3l2 4v3h-6M7 19a1.5 1.5 0 1 0 0 .1M17 19a1.5 1.5 0 1 0 0 .1"/></svg></span><b>Preço no iFood</b><small>Quanto cobrar no app para as taxas não comerem o lucro</small></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Solicitações -->
-    <section class="ac" id="acSol">
-      <button class="ac-btn" type="button" id="acSolBtn" aria-expanded="false" aria-controls="acSolBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><span class="ac-t"><b>Solicitações</b><small id="acSolSub">Peça guias, certidões, notas e o que precisar</small></span><span class="ac-badge" id="acSolBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acSolBody" hidden>
-        <button class="btn primary" id="btnNova" type="button">+ Nova solicitação</button>
-        <div class="counts" role="group" aria-label="Filtrar por status">
-          <button class="count" data-f="pendente" aria-pressed="false"><b id="nPend">0</b><span><i class="dot" style="background:var(--wait)"></i>Pendente</span></button>
-          <button class="count" data-f="andamento" aria-pressed="false"><b id="nAnd">0</b><span><i class="dot" style="background:var(--run)"></i>Em andamento</span></button>
-          <button class="count" data-f="concluido" aria-pressed="false"><b id="nConc">0</b><span><i class="dot" style="background:var(--ok)"></i>Concluído</span></button>
-        </div>
-        <form class="card" id="formSol" hidden>
-        <label class="f" for="sAssunto">Assunto
-          <select id="sAssunto" required>
-            <option value="">Escolha…</option>
-            <option>Emissão de guia (DAS, FGTS, DARF)</option>
-            <option>Nota fiscal</option>
-            <option>Folha de pagamento / funcionários</option>
-            <option>Declaração (DASN, DEFIS, IR)</option>
-            <option>Abertura, alteração ou baixa de empresa</option>
-            <option>Certidão negativa</option>
-            <option>Outro assunto</option>
-          </select>
-        </label>
-        <label class="f" for="sDesc">O que você precisa?<textarea id="sDesc" placeholder="Ex.: preciso da guia do DAS de setembro e da certidão negativa para uma licitação." required></textarea></label>
-        <div class="msg" id="erroSol" hidden></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Enviar solicitação</button><button class="btn ghost" type="button" id="btnCancelSol">Cancelar</button></div>
-      </form>
-        <ul class="reqs" id="listaSol"><li><p class="empty">Carregando…</p></li></ul>
-      </div>
-    </section>
-
-    <!-- Documentos do escritório -->
-    <section class="ac" id="acDocs">
-      <button class="ac-btn" type="button" id="acDocsBtn" aria-expanded="false" aria-controls="acDocsBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></span><span class="ac-t"><b>Documentos do escritório</b><small id="acDocsSub">Guias, holerites e declarações</small></span><span class="ac-badge" id="acDocsBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acDocsBody" hidden>
-        <div class="card"><ul class="files" id="listaEscritorio"><li><span class="nm">Carregando…</span></li></ul></div>
-      </div>
-    </section>
-
-    <!-- Enviar documentos -->
-    <section class="ac" id="secEnviar">
-      <button class="ac-btn" type="button" id="acEnvBtn" aria-expanded="false" aria-controls="acEnvBody"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span><span class="ac-t"><b>Enviar documentos</b><small id="acEnvSub">Notas, extratos e comprovantes</small></span><span class="ac-badge" id="acEnvBadge" hidden></span><svg class="ac-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="ac-body" id="acEnvBody" hidden>
+      <section id="secEnviar">
+        <div class="bloco-tit"><b>Enviar documentos</b><small data-sub="Env">Notas, extratos e comprovantes</small></div>
         <div class="card">
           <div class="drop" id="drop">
             <span>Arraste aqui ou escolha os arquivos (até 10 MB cada)</span>
@@ -611,8 +574,120 @@ input::placeholder,textarea::placeholder{color:#9A9189}
           <span class="eyebrow" style="font-size:11px">Já enviados</span>
           <ul class="files" id="listaEnviados"></ul>
         </div>
+      </section>
+
+      <section id="acDocs">
+        <div class="bloco-tit"><b>Do escritório para você</b><small data-sub="Docs">Guias, holerites e declarações</small></div>
+        <div class="card"><ul class="files" id="listaEscritorio"><li><span class="nm">Carregando…</span></li></ul></div>
+      </section>
+    </div>
+
+    <!-- ===== Guias ===== -->
+    <div class="pg" id="pgGuias">
+      <h2 class="pergunta">Guias para pagar</h2>
+      <div>
+        <div class="total" id="gTotal" hidden></div>
+        <ul class="guias" id="listaGuias"><li><p class="empty">Carregando…</p></li></ul>
+        <details class="pagas" id="gPagas" hidden><summary id="gPagasTit">Guias pagas</summary><ul class="guias" id="listaPagas"></ul></details>
+        <button class="btn" id="btnDas" type="button" hidden>Emitir o DAS no PGMEI</button>
+        <div class="card" id="secDas" hidden>
+          <span class="eyebrow">Guia do MEI</span>
+          <ol class="steps">
+            <li>Toque em <b>Copiar CNPJ</b>.</li>
+            <li>Toque em <b>Abrir PGMEI</b> e cole o CNPJ na tela da Receita.</li>
+            <li>Escolha <b>Emitir Guia de Pagamento (DAS)</b>, marque o mês e gere a guia.</li>
+          </ol>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn" id="btnCopiar" type="button">Copiar CNPJ</button>
+            <a class="btn primary" href="https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/pgmei.app/Identificacao" target="_blank" rel="noopener">Abrir PGMEI</a>
+          </div>
+          <p class="quote">Meses atrasados podem sair numa guia só. Na dúvida, fale com a gente antes de pagar.</p>
+        </div>
       </div>
-    </section>
+
+      <section id="acVenc">
+        <div class="bloco-tit"><b>Próximos vencimentos</b><small data-sub="Venc">Carregando…</small></div>
+        <div class="card">
+          <div class="next" id="proximo"></div>
+          <ul class="duelist" id="listaVenc"></ul>
+          <p class="fine" id="vencNota">Datas ajustadas para fins de semana. Feriados não considerados.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Como vai o mês ===== -->
+    <div class="pg" id="pgMes">
+      <button class="volta" type="button" data-ir="pgInicio"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Início</button>
+      <div><h2 class="pergunta">Como vai o mês</h2><small class="sub" id="tFat">Faturamento, impostos e limite</small></div>
+      <section id="secFat" hidden>
+        <span id="fEyebrow" hidden></span>
+        <div id="fCorpo" style="display:flex;flex-direction:column;gap:12px"></div>
+      </section>
+      <a class="bl" href="custos.html"><span class="cx lar"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg></span><span class="tx"><b>Raio-X de custos</b><small>Veja quanto sobra de cada R$ 100 que você vende</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    </div>
+
+    <!-- ===== Ferramentas ===== -->
+    <div class="pg" id="pgFer">
+      <button class="volta" type="button" data-ir="pgInicio"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Início</button>
+      <h2 class="pergunta">Ferramentas de gestão</h2>
+      <div class="tools">
+        <a class="tool" href="ferramentas.html#cmv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>Ficha técnica e CMV</b><small>Quanto custa cada prato e qual preço garante a sua margem</small></a>
+        <a class="tool" href="ferramentas.html#ifood"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h13l-1.5 9H5z"/><path d="M16 9h3l2 4v3h-6M7 19a1.5 1.5 0 1 0 0 .1M17 19a1.5 1.5 0 1 0 0 .1"/></svg></span><b>Preço no iFood</b><small>Quanto cobrar no app para as taxas não comerem o lucro</small></a>
+      </div>
+    </div>
+
+    <!-- ===== Solicitações ===== -->
+    <div class="pg" id="pgSol">
+      <button class="volta" type="button" data-ir="pgInicio"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Início</button>
+      <h2 class="pergunta">Pedir alguma coisa</h2>
+      <div>
+        <button class="btn primary" id="btnNova" type="button">+ Nova solicitação</button>
+        <div class="counts" role="group" aria-label="Filtrar por status">
+          <button class="count" data-f="pendente" aria-pressed="false"><b id="nPend">0</b><span><i class="dot" style="background:var(--wait)"></i>Pendente</span></button>
+          <button class="count" data-f="andamento" aria-pressed="false"><b id="nAnd">0</b><span><i class="dot" style="background:var(--run)"></i>Em andamento</span></button>
+          <button class="count" data-f="concluido" aria-pressed="false"><b id="nConc">0</b><span><i class="dot" style="background:var(--ok)"></i>Concluído</span></button>
+        </div>
+        <form class="card" id="formSol" hidden>
+          <label class="f" for="sAssunto">Assunto
+            <select id="sAssunto" required>
+              <option value="">Escolha…</option>
+              <option>Emissão de guia (DAS, FGTS, DARF)</option>
+              <option>Nota fiscal</option>
+              <option>Folha de pagamento / funcionários</option>
+              <option>Declaração (DASN, DEFIS, IR)</option>
+              <option>Abertura, alteração ou baixa de empresa</option>
+              <option>Certidão negativa</option>
+              <option>Outro assunto</option>
+            </select>
+          </label>
+          <label class="f" for="sDesc">O que você precisa?<textarea id="sDesc" placeholder="Ex.: preciso da guia do DAS de setembro e da certidão negativa para uma licitação." required></textarea></label>
+          <div class="msg" id="erroSol" hidden></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Enviar solicitação</button><button class="btn ghost" type="button" id="btnCancelSol">Cancelar</button></div>
+        </form>
+        <ul class="reqs" id="listaSol"><li><p class="empty">Carregando…</p></li></ul>
+      </div>
+    </div>
+
+    <!-- ===== Mais ===== -->
+    <div class="pg" id="pgMais">
+      <h2 class="pergunta">Mais</h2>
+      <div class="blocos">
+        <button class="bl" type="button" data-ir="pgMes"><span class="cx azl"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tx"><b>Como vai o mês</b><small>Faturamento, impostos e limite</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgFer"><span class="cx cza"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="tx"><b>Ferramentas de gestão</b><small>Ficha técnica, CMV e preço no iFood</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgSol"><span class="cx vrd"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><span class="tx"><b>Minhas solicitações</b><small>Acompanhe o que você pediu</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="bl" type="button" data-ir="pgGuias"><span class="cx cza"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Calendário de obrigações</b><small>O que vence nos próximos meses</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <a class="bl" href="custos.html"><span class="cx lar"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg></span><span class="tx"><b>Raio-X de custos</b><small>Quanto sobra de cada R$ 100 vendidos</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+        <a class="bl" id="waAction" href="#" target="_blank" rel="noopener"><span class="cx vrd"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3.5 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.3 1.6 2 3.3 3.6 3.6l1-1 1.6.8-.4 1.3c-1.9.5-4.6-1.3-5.8-3.2l-.5-1 1.2-.6z"/></svg></span><span class="tx"><b>Falar com o escritório</b><small>Atendimento pelo WhatsApp</small></span><span class="fim"><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <button class="btn ghost" id="btnSair" type="button">Sair da minha conta</button>
+      <p class="fine" style="text-align:center">Menu Contabilidade · Roberto Brandão · CRC/CE 30161/O-7</p>
+    </div>
+
+    <nav class="tabbar" id="tabbar" aria-label="Seções do app">
+      <button type="button" data-ir="pgInicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+      <button type="button" data-ir="pgDocs"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span class="pin" data-badge="CkPin" hidden></span>Documentos</button>
+      <button type="button" data-ir="pgGuias"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><span class="pin" data-badge="GuiasPin" hidden></span>Guias</button>
+      <button type="button" data-ir="pgMais"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
     </nav>
   </div>
 </main>
@@ -695,6 +770,7 @@ function montarVencimentos(tipo, lista){
   const dias=d=>Math.round((d-hoje)/864e5);
   const falta=n=>n===0?'Vence hoje':n===1?'Vence amanhã':'Faltam '+n+' dias';
   const p=v[0];
+  proxVenc={nome:p.nome,data:p.data,falta:falta(dias(p.data))}; destaque();
   { const n=dias(p.data); resumo('Venc','Próximo: '+p.nome+' · '+String(p.data.getDate()).padStart(2,'0')+'/'+String(p.data.getMonth()+1).padStart(2,'0'), n===0?'hoje':n===1?'amanhã':'em '+n+' dias', n<=7?'hot':''); }
   $('proximo').innerHTML='<div class="bigdate"><b>'+String(p.data.getDate()).padStart(2,'0')+'</b><span>'+MESES[p.data.getMonth()]+'</span></div>'+
     '<div><span class="faltam">'+falta(dias(p.data)).toUpperCase()+'</span><h3>'+p.nome+'</h3><p>'+p.obs+'</p></div>';
@@ -734,26 +810,82 @@ $('formCadastrar').addEventListener('submit', async e=>{
   finally{ b.disabled=false; b.textContent='Criar meu acesso'; }
 });
 
-/* Botões que expandem: um aberto por vez */
-function abrirSecao(k, abrir){
-  const b=$('ac'+k+'Btn'), body=$('ac'+k+'Body'); if(!b||!body) return;
-  if(abrir===undefined) abrir=b.getAttribute('aria-expanded')!=='true';
-  if(abrir) document.querySelectorAll('.ac-btn[aria-expanded="true"]').forEach(o=>{ if(o!==b){ o.setAttribute('aria-expanded','false'); $(o.getAttribute('aria-controls')).hidden=true; } });
-  b.setAttribute('aria-expanded',String(abrir)); body.hidden=!abrir;
-  if(abrir){ const r=b.getBoundingClientRect(); if(r.top<70||r.top>innerHeight*.45) b.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+/* Navegação por abas (v9) */
+const PAI={pgInicio:'pgInicio',pgDocs:'pgDocs',pgGuias:'pgGuias',pgMes:'pgMais',pgFer:'pgMais',pgSol:'pgMais',pgMais:'pgMais'};
+function irPara(pg){
+  if(!$(pg)) return;
+  document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id===pg));
+  const pai=PAI[pg]||pg;
+  document.querySelectorAll('#tabbar button').forEach(b=>{
+    if(b.dataset.ir===pai) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  scrollTo({top:0,behavior:'auto'});
 }
-document.querySelectorAll('.ac-btn').forEach(b=>b.addEventListener('click',()=>abrirSecao(b.id.slice(2,-3))));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ir]'); if(!a) return;
+  e.preventDefault(); irPara(a.dataset.ir);
+});
+/* Resumos: podem aparecer em mais de um lugar */
 function resumo(k, texto, selo, classe){
-  const s=$('ac'+k+'Sub'); if(s && texto!==null && texto!==undefined) s.textContent=texto;
-  const g=$('ac'+k+'Badge'); if(!g) return;
-  g.hidden=!selo; g.textContent=selo||''; g.className='ac-badge'+(classe?' '+classe:'');
+  if(texto!==null && texto!==undefined)
+    document.querySelectorAll('[data-sub="'+k+'"]').forEach(s=>{ s.textContent=texto; });
+  document.querySelectorAll('[data-badge="'+k+'"]').forEach(g=>{
+    if(!g.dataset.base) g.dataset.base=g.className;
+    g.hidden=!selo; g.textContent=selo||''; g.className=g.dataset.base+(classe?' '+classe:'');
+  });
+  document.querySelectorAll('[data-badge="'+k+'Pin"]').forEach(g=>{ g.hidden=!(selo&&classe==='hot'); });
+  if(k==='Guias'||k==='Ck') destaque();
+}
+
+/* Cartão de destaque e linha de estado do início */
+let proxVenc=null;
+function destaque(){
+  const c=$('vcard'); if(!c) return;
+  const abertas=(guias||[]).filter(g=>g.situacao!=='paga')
+    .sort((a,b)=>a.vencimento<b.vencimento?-1:1);
+  const bt=$('vcBtn');
+  bt.hidden=true; bt.onclick=null; c.classList.remove('leve'); c.hidden=false;
+  if(abertas.length){
+    const g=abertas[0], [ano,m,d]=g.vencimento.split('-');
+    $('vcEt').textContent = abertas.length>1 ? 'GUIA MAIS PRÓXIMA · '+abertas.length+' EM ABERTO' : 'PRÓXIMA GUIA';
+    $('vcVal').textContent = fmtMoeda(g.valor);
+    $('vcPz').innerHTML = g.tipo+' · '+g.competencia+'<br>'+rotuloGuia(g)+' ('+d+'/'+m+')';
+    if(g.arquivoId){ bt.hidden=false; bt.textContent='Baixar a guia'; bt.onclick=()=>baixar(g.arquivoId,bt,'Baixar a guia'); }
+    else { bt.hidden=false; bt.textContent='Ver a guia'; bt.onclick=()=>irPara('pgGuias'); }
+  } else if(proxVenc){
+    c.classList.add('leve');
+    $('vcEt').textContent='PRÓXIMO VENCIMENTO';
+    $('vcVal').textContent=proxVenc.nome;
+    $('vcPz').innerHTML=String(proxVenc.data.getDate()).padStart(2,'0')+'/'+String(proxVenc.data.getMonth()+1).padStart(2,'0')+'<br>'+proxVenc.falta;
+    bt.hidden=false; bt.textContent='Ver o calendário'; bt.onclick=()=>irPara('pgGuias');
+  } else { c.hidden=true; }
+  // o que falta enviar
+  const ck=mes&&mes.checklist;
+  const sEnv=$('blEnvSub');
+  if(sEnv&&ck&&ck.total){
+    const faltando=ck.itens.filter(i=>i.status==='Pendente'||i.status==='Reenviar').map(i=>i.item);
+    sEnv.textContent = faltando.length ? 'Falta: '+faltando.join(', ') : 'Tudo enviado este mês';
+  }
+  // linha de estado
+  const faltam=(ck&&ck.total?ck.total-ck.feitos:0)+abertas.length;
+  const e=$('estadoMes'), t=$('estadoTxt'); if(!e) return;
+  e.hidden=false;
+  if(faltam>0){
+    e.className='estado';
+    const p=[]; if(ck&&ck.total&&ck.total-ck.feitos>0) p.push((ck.total-ck.feitos)+' documento'+(ck.total-ck.feitos>1?'s':'')+' para enviar');
+    if(abertas.length) p.push(abertas.length+' guia'+(abertas.length>1?'s':'')+' para pagar');
+    t.textContent=p.join(' · ');
+  } else {
+    e.className='estado ok';
+    t.textContent='Tudo em dia por aqui';
+  }
 }
 
 /* Painel */
 function abrirPainel(s){
   sessao=s;
   try{ sessionStorage.setItem('rb_sessao', JSON.stringify(s)); }catch(e){}
-  $('telaAcesso').hidden=true; $('telaPainel').hidden=false;
+  $('telaAcesso').hidden=true; $('telaPainel').hidden=false; document.body.classList.add('app'); irPara('pgInicio');
   $('pNome').textContent='Olá, '+s.nome; $('pCnpj').textContent='CNPJ '+s.cnpj; $('pTipo').textContent=s.tipo;
   $('btnDas').hidden = s.tipo!=='MEI';
   montarVencimentos(s.tipo); atualizaWhats();
