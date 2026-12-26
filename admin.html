@@ -256,6 +256,7 @@ details.ct[open] summary{margin-bottom:8px}
         </div>
         <div class="row">
           <button class="btn sm primary" id="dCustos" type="button">Raio-X de custos</button>
+          <button class="btn sm primary" id="dFicha" type="button">Ficha técnica</button>
           <a class="btn sm" id="dPasta" href="#" target="_blank" rel="noopener">Abrir pasta no Drive</a>
           <a class="btn sm" id="dWhats" href="#" target="_blank" rel="noopener">WhatsApp do cliente</a>
           <label class="f" for="dStatus" style="flex-direction:row;align-items:center;gap:6px">Acesso
@@ -539,6 +540,7 @@ async function abrirCliente(cnpj){
   try{ renderDetalhe(await chamar('adminDetalheCliente',sess.token,cnpj)); carregarContabil(cnpj); }catch(x){ toast(x.message); }
 }
 $('dCustos').onclick=()=>{ if(!atual) return; try{ sessionStorage.setItem('mc_custos_cli',JSON.stringify({cnpj:atual.cliente.cnpj})); }catch(e){} location.href='custos.html?escritorio'; };
+$('dFicha').onclick=()=>{ if(!atual) return; try{ sessionStorage.setItem('mc_custos_cli',JSON.stringify({cnpj:atual.cliente.cnpj})); }catch(e){} location.href='ficha.html?escritorio'; };
 function renderDetalhe(d){
   atual=d; const c=d.cliente;
   $('dNome').textContent=c.nome;

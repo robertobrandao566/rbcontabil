@@ -39,6 +39,7 @@ header.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:sp
 .brand b span{color:var(--or)}
 .brand small{display:block;font-size:.78rem;font-weight:600;color:#C9BDB2}
 .volta{color:var(--cr);text-decoration:none;font-weight:600;font-size:.9rem;border:1.5px solid #6a5f55;border-radius:10px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+#st{font-size:.84rem;color:#C9BDB2}#st:empty{display:none}
 .chan{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chan>span{font-size:.85rem;color:#C9BDB2}
 .seg{display:flex;background:#2E2A27;border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
@@ -66,6 +67,7 @@ header.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:sp
       <span><b>menu <span>contabilidade</span></b><small>Ficha técnica</small></span>
     </a>
     <a class="volta" href="./#ferramentas">← Ferramentas</a>
+    <span id="st" role="status"></span>
     <div class="chan"><span>Calcular para o canal</span><div class="seg" id="chanSeg" role="group" aria-label="Canal de venda"></div></div>
   </div>
 </header>
@@ -73,7 +75,7 @@ header.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:sp
 header.top{padding-inline:max(4vw,16px)}
 @media(max-width:640px){
  header.top .in{gap:12px}
- header.top .brand{order:1}header.top .volta{order:2;padding:8px 11px;font-size:.84rem;min-height:40px}header.top .chan{order:3;width:100%}
+ header.top .brand{order:1}header.top .volta{order:2;padding:8px 11px;font-size:.84rem;min-height:40px}header.top #st{order:3;width:100%}header.top .chan{order:4;width:100%}
  header.top .brand b{font-size:1.08rem}header.top .brand svg{width:25px;height:32px}
  .stack td{width:auto!important}
  .stack td .inp{width:100%}
@@ -82,12 +84,12 @@ header.top{padding-inline:max(4vw,16px)}
 <section class="hero band">
   <div class="in">
     <div>
-      <h1>Ficha técnica e preço das marmitas</h1>
-      <p>Cadastre o que você compra, monte cada marmita e veja na hora quanto ela custa, quanto sobra e qual preço cobrar com folga.</p>
+      <h1>Ficha técnica e preço dos pratos</h1>
+      <p>Cadastre o que você compra, monte cada prato e veja na hora quanto ele custa, quanto sobra e qual preço cobrar com folga.</p>
       <div class="rest"><label for="restNome">Restaurante</label><input id="restNome" data-k="nome" placeholder="Nome do restaurante" autocomplete="off"></div>
     </div>
     <div class="kpis">
-      <div class="kpi"><small>Marmitas no cardápio</small><b data-o="kpi|n"></b></div>
+      <div class="kpi"><small>Pratos no cardápio</small><b data-o="kpi|n"></b></div>
       <div class="kpi"><small>Custo direto médio</small><b data-o="kpi|custo"></b></div>
       <div class="kpi"><small>Margem de contribuição média</small><b data-o="kpi|mc"></b></div>
       <div class="kpi hot"><small>Abaixo do preço sugerido</small><b data-o="kpi|abaixo"></b></div>
@@ -249,9 +251,16 @@ footer .brand b{color:#fff}
 
 <script>
 {
-// cada cliente tem os seus dados neste aparelho, separados pelo CNPJ de quem entrou na área do cliente
-let conta=null;try{conta=JSON.parse(sessionStorage.getItem('rb_sessao')||'null')}catch(e){}
-const KEY='mc-ficha-v1'+(conta?.cnpj?'-'+String(conta.cnpj).replace(/\D/g,''):'');
+/* Os dados ficam no Drive do escritório, um arquivo por CNPJ. Quem define o CNPJ do cliente é o login, no servidor.
+   Alteração ainda não gravada fica num rascunho neste aparelho; gravou, o rascunho some.
+   Sem login (página aberta fora da área do cliente), tudo fica só neste navegador. */
+const API='https://script.google.com/macros/s/AKfycbwl_DbKYgCw8atep7-X-LMIe4qe6t5TgzhsVusMZkmU-olWhtLuXst9HWcVM8nOHMRg/exec';
+const ADM=location.search==='?escritorio';
+const guardado=k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}};
+const conta=guardado(ADM?'mc_adm':'rb_sessao'),alvo=ADM?guardado('mc_custos_cli'):conta;
+const LOGADO=!!(conta?.token&&alvo?.cnpj);
+const DOC=String(alvo?.cnpj||'').replace(/\D/g,'');
+const KEY='mc-ficha-v1'+(LOGADO?'-'+DOC:''), RASC='mc-ficha-rasc-'+(ADM?'adm-':'')+DOC;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v==null||!isFinite(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -273,18 +282,65 @@ function exemplo(){
     P('Farofa',1150,'Dourar a cebola no óleo, juntar a farinha e o sal.',[['Farinha de mandioca',1000],['Óleo de soja',50],['Cebola',150],['Sal refinado',10]])];
   const pb=n=>'p:'+preps.find(p=>p.nome===n).id, ib=n=>'i:'+by(n);
   const base=prot=>[[pb('Arroz branco cozido'),150],[pb('Feijão cozido'),120],prot,[pb('Farofa'),30],[ib('Alface crespa'),20],[ib('Tomate'),30],[ib('Marmitex descartável nº 9'),1],[ib('Kit talher descartável'),1],[ib('Sacola'),1]].map(([ref,qtd])=>({ref,qtd}));
-  const fichas=[{id:uid(),nome:'Marmita Frango Grelhado',preco:18,itens:base([pb('Frango grelhado'),130])},{id:uid(),nome:'Marmita Carne de Panela',preco:20,itens:base([pb('Carne de panela'),150])}];
+  const fichas=[{id:uid(),nome:'Prato de frango grelhado',preco:18,itens:base([pb('Frango grelhado'),130])},{id:uid(),nome:'Prato de carne de panela',preco:20,itens:base([pb('Carne de panela'),150])}];
   return {nome:'',par:{imp:.06,mc:.30,canal:'balcao',canais:[{id:'balcao',nome:'Balcão',taxa:.03},{id:'app',nome:'App de delivery',taxa:.12}]},insumos:ins,preps,fichas,exemplo:true};
 }
 
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!Array.isArray(S.insumos))S=exemplo();
-if(!S.nome&&conta?.nome)S.nome=conta.nome;
+const ehFicha=o=>!!(o&&Array.isArray(o.insumos)&&Array.isArray(o.preps)&&Array.isArray(o.fichas)&&Array.isArray(o.par?.canais));
+const local=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+let S=LOGADO?null:local(KEY);
+if(!ehFicha(S))S=exemplo();
 let tab='cardapio', cur=S.fichas[0]?.id||null, hist=[], last=0;
 const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}};
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const status=t=>{$('#st').textContent=t};
+const poe=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const save=()=>{if(LOGADO)agenda();else poe(KEY,S)};
+const clone=o=>o==null?o:JSON.parse(JSON.stringify(o)),igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b),obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const comId=a=>Array.isArray(a)&&a.length>0&&a.every(x=>x&&x.id);
+// junta o que mudou aqui (m) com o que mudou no servidor (t), a partir da última versão em comum (b); se os dois mexeram no mesmo campo, vale o daqui
+function junta(b,m,t){
+  if(igual(m,b))return t;if(igual(t,b))return m;
+  if(Array.isArray(m)&&Array.isArray(t)&&(comId(m)||comId(t))&&[m,t].every(a=>!a.length||comId(a))){
+    const B=new Map((Array.isArray(b)?b:[]).map(x=>[x.id,x])),M=new Map(m.map(x=>[x.id,x])),T=new Map(t.map(x=>[x.id,x]));
+    return [...new Set([...M.keys(),...T.keys()])].map(id=>junta(B.get(id),M.get(id),T.get(id))).filter(x=>x!==undefined)}
+  if(!obj(m)||!obj(t))return m;
+  const o={};for(const k of new Set([...Object.keys(t),...Object.keys(m)])){const v=junta(b?.[k],m[k],t[k]);if(v!==undefined)o[k]=v}return o}
+let versao=0,BASE=null,sujo=false,subindo=false,pronto=false,tS;
+async function chamar(acao,...args){let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify({acao,args})})}catch(e){const x=new Error('Sem internet');x.rede=1;throw x}
+  const j=await r.json().catch(()=>null);if(!j){const x=new Error('O servidor não respondeu');x.rede=1;throw x}if(!j.ok)throw new Error(j.erro);return j.dados}
+const envio=()=>ADM?['adminSalvarFicha',conta.token,alvo.cnpj,S,versao]:['salvarFicha',conta.token,S,versao];
+function agenda(){if(!pronto)return;sujo=true;poe(RASC,{base:BASE,S});status('Salvando…');clearTimeout(tS);tS=setTimeout(sobe,1500)}
+async function sobe(){if(subindo||!sujo)return;subindo=true;sujo=false;const foto=clone(S);let espera=0;
+  try{const r=await chamar(...envio());
+    if(r.conflito){const t=ehFicha(r.dados)?r.dados:null;S=t?junta(BASE,S,t):S;BASE=clone(t);versao=r.versao;sujo=true;espera=50;redesenha()}
+    else{versao=r.versao;BASE=foto;poe(KEY,null);if(sujo){poe(RASC,{base:BASE,S});espera=900}else{poe(RASC,null);status(ADM?'Salvo na conta do cliente':'Salvo na sua conta')}}
+  }catch(e){sujo=true;if(e.rede){status('Sem conexão. Guardado neste aparelho; vou tentar de novo');espera=8000}else if(/sessão expirou/i.test(e.message)){status('');sessaoFim()}else status('Não salvou: '+e.message)}
+  subindo=false;if(espera){clearTimeout(tS);tS=setTimeout(sobe,espera)}}
+// redesenha sem tirar a pessoa do campo em que ela está digitando
+function redesenha(){const a=document.activeElement,k=a?.dataset?.k,v=a?.value;if(!S.fichas.some(f=>f.id===cur))cur=S.fichas[0]?.id||null;render();
+  if(k&&a.id!=='restNome'){const n=document.querySelector(`[data-k="${CSS.escape(k)}"]`);if(n){if(n.tagName!=='SELECT')n.value=v;n.focus()}}}
+function sessaoFim(){try{sessionStorage.removeItem(ADM?'mc_adm':'rb_sessao')}catch(e){}
+  modal('Entre de novo para salvar','<p>Por segurança, o acesso expira depois de algumas horas. O que você digitou está guardado neste aparelho e será salvo quando você voltar à ficha.</p>',[{t:'Entrar',fn:()=>{location.href=ADM?'admin.html':'./'}}])}
+function aviso(t,b){document.querySelector('nav.tabs').hidden=true;$('#view .in').innerHTML=`<div class="card" style="text-align:center;padding-block:44px"><h2>${esc(t)}</h2><p style="margin-top:20px">${b}</p></div>`}
+addEventListener('pagehide',()=>{if(!LOGADO||!sujo||!pronto)return;const[acao,...args]=envio(),b=JSON.stringify({acao,args});if(b.length<60000)try{fetch(API,{method:'POST',body:b,keepalive:true})}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&sujo){clearTimeout(tS);sobe()}});
+async function abre(){
+  if(ADM){const v=$('a.volta');v.href='admin.html';v.textContent='← Painel do escritório'}
+  if(!LOGADO){if(ADM)return aviso('Abra pelo cadastro do cliente','<a class="btn" href="admin.html">Ir para o painel do escritório</a>');render();status('Sem login: os dados ficam só neste navegador');return}
+  aviso('Abrindo…','Buscando a ficha na conta.');status('');
+  let r;try{r=ADM?await chamar('adminCarregarFicha',conta.token,alvo.cnpj):await chamar('carregarFicha',conta.token)}
+  catch(e){if(/sessão expirou/i.test(e.message)){try{sessionStorage.removeItem(ADM?'mc_adm':'rb_sessao')}catch(x){}return aviso('Seu acesso expirou',`<a class="btn" href="${ADM?'admin.html':'./'}">Entrar de novo</a>`)}
+    return aviso(e.rede?'Não consegui abrir a ficha. Confira a internet.':'Não consegui abrir a ficha: '+e.message,'<button class="btn" onclick="location.reload()">Tentar de novo</button>')}
+  versao=r.versao;const srv=ehFicha(r.dados)?r.dados:null;BASE=clone(srv);S=clone(srv)||exemplo();
+  const d=local(RASC),antigo=ADM?null:local(KEY);let subir=false;pronto=true;
+  if(ehFicha(d?.S)){S=srv?junta(d.base,d.S,srv):d.S;subir=!igual(S,srv);if(!subir)poe(RASC,null)}
+  else if(!srv&&ehFicha(antigo)&&!antigo.exemplo){S=antigo;subir=true}   // o que já tinha sido digitado neste aparelho vai para a conta
+  if(!S.nome)S.nome=(r.cliente||conta).nome||'';
+  cur=S.fichas[0]?.id||null;document.querySelector('nav.tabs').hidden=false;render();
+  if(subir)agenda();
+  else status(srv&&r.atualizado?'Salvo em '+new Date(r.atualizado).toLocaleDateString('pt-BR')+(r.quem?', '+(r.quem==='Cliente'?'pelo cliente':'por '+r.quem):''):'');
+  if(ADM&&S.exemplo)status('O cliente ainda não preencheu. O que aparece é um exemplo')}
 const snap=(force)=>{const t=Date.now();if(force||t-last>1200){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();$('#undo').disabled=false}last=t};
 const $=s=>document.querySelector(s);
 const canal=()=>S.par.canais.find(c=>c.id===S.par.canal)||S.par.canais[0]||{taxa:0,nome:'—'};
@@ -339,7 +395,7 @@ const refName=ref=>{if(!ref)return'';const id=ref.slice(2);const x=ref[0]==='i'?
 
 function sim(D){const r=$('#sim');if(!r)return;D=D||calc();const f=S.fichas.find(x=>x.id===cur);if(!f)return;const o=D.fi[f.id];const p=+r.value;
   const mc=p-o.custo-p*(D.imp+D.tx);$('#simP').textContent=brl(p);
-  $('#simR').textContent=p>0?`Sobram ${brl(mc)} por marmita (${pc(mc/p)} do preço) para pagar as despesas fixas e gerar lucro.`:'';
+  $('#simR').textContent=p>0?`Sobram ${brl(mc)} por prato (${pc(mc/p)} do preço) para pagar as despesas fixas e gerar lucro.`:'';
   $('#simV').textContent=o.sug==null?'':p<o.min-0.005?'Abaixo do mínimo: cada venda dá prejuízo.':p<o.sug-0.005?`Faltam ${brl(o.sug-p)} para o preço sugerido.`:`${brl(p-o.sug)} acima do preço sugerido.`}
 
 const optsComp=sel=>`<option value="">Escolha…</option><optgroup label="Preparações (lote)">${S.preps.map(p=>`<option value="p:${p.id}"${sel==='p:'+p.id?' selected':''}>${esc(p.nome||'(sem nome)')}</option>`).join('')}</optgroup><optgroup label="Insumos">${S.insumos.map(i=>`<option value="i:${i.id}"${sel==='i:'+i.id?' selected':''}>${esc(i.nome||'(sem nome)')}</option>`).join('')}</optgroup>`;
@@ -347,30 +403,30 @@ const optsIns=sel=>`<option value="">Escolha…</option>${S.insumos.map(i=>`<opt
 const sampleNote=()=>S.exemplo?'<p class="note sample">Os dados atuais são um exemplo. Troque pelos preços, receitas e pesos do seu restaurante, ou limpe tudo em Ajustes e dados.</p>':'';
 
 const V={
-cardapio(){return `<div class="head"><div><h2>Cardápio</h2><p class="note" data-o="canal|"></p></div><button class="btn" data-act="newF">Nova marmita</button></div>
+cardapio(){return `<div class="head"><div><h2>Cardápio</h2><p class="note" data-o="canal|"></p></div><button class="btn" data-act="newF">Novo prato</button></div>
 <div class="grid">${S.fichas.map(f=>`<article class="card mm" data-act="open" data-id="${f.id}" tabindex="0" aria-label="Abrir ficha de ${esc(f.nome)}">
 <div class="mmh"><h3>${esc(f.nome||'(sem nome)')}</h3><span class="pill" data-st="${f.id}"></span></div>
 <div class="price"><small>Preço de venda</small><b>${brl(f.preco||0)}</b></div>
 <div class="bar" data-bar="${f.id}"><i class="c"></i><i class="t"></i><i class="y"></i><i class="m"></i></div>
 <p class="split" data-split="${f.id}"></p>
-<dl class="nums"><div><dt>Custo direto</dt><dd data-o="fi|${f.id}|custo"></dd></div><div><dt>Sobra por marmita</dt><dd data-o="fi|${f.id}|mc"></dd></div><div><dt>Preço sugerido</dt><dd data-o="fi|${f.id}|sug"></dd></div></dl>
-</article>`).join('')}<button class="add" data-act="newF">+ Nova marmita</button></div>${sampleNote()}`},
+<dl class="nums"><div><dt>Custo direto</dt><dd data-o="fi|${f.id}|custo"></dd></div><div><dt>Sobra por prato</dt><dd data-o="fi|${f.id}|mc"></dd></div><div><dt>Preço sugerido</dt><dd data-o="fi|${f.id}|sug"></dd></div></dl>
+</article>`).join('')}<button class="add" data-act="newF">+ Novo prato</button></div>${sampleNote()}`},
 
-ficha(){const f=S.fichas.find(x=>x.id===cur)||S.fichas[0];if(!f)return `<div class="head"><h2>Fichas</h2></div><button class="add" data-act="newF" style="width:100%">+ Criar a primeira marmita</button>`;cur=f.id;
+ficha(){const f=S.fichas.find(x=>x.id===cur)||S.fichas[0];if(!f)return `<div class="head"><h2>Fichas</h2></div><button class="add" data-act="newF" style="width:100%">+ Criar o primeiro prato</button>`;cur=f.id;
 const D=calc(),o=D.fi[f.id],hi=Math.max(10,Math.ceil(Math.max(o.sug||0,f.preco||0)*1.5)),lo=Math.max(0,Math.floor(o.custo));
-return `<div class="chips">${S.fichas.map(x=>`<button data-act="pick" data-id="${x.id}" aria-pressed="${x.id===f.id}">${esc(x.nome||'(sem nome)')}</button>`).join('')}<button data-act="newF">+ Nova</button></div>
-<div class="fhead"><div class="fld"><label for="fn">Nome da marmita</label><input class="inp big" id="fn" data-k="f|${f.id}|nome" value="${esc(f.nome)}"></div>
+return `<div class="chips">${S.fichas.map(x=>`<button data-act="pick" data-id="${x.id}" aria-pressed="${x.id===f.id}">${esc(x.nome||'(sem nome)')}</button>`).join('')}<button data-act="newF">+ Novo</button></div>
+<div class="fhead"><div class="fld"><label for="fn">Nome do prato</label><input class="inp big" id="fn" data-k="f|${f.id}|nome" value="${esc(f.nome)}"></div>
 <div class="fld"><label for="fp">Preço de venda (R$)</label><input class="inp big num" id="fp" inputmode="decimal" data-k="f|${f.id}|preco" value="${nstr(f.preco)}"></div>
 <div class="acts"><button class="btn ghost sm" data-act="dupF" data-id="${f.id}">Duplicar</button><button class="btn ghost sm" data-act="delF" data-id="${f.id}">Excluir</button></div></div>
-<div class="fl"><div class="card"><h3 class="st">Composição da marmita</h3><p class="note">Use as preparações em gramas prontas e os insumos na unidade cadastrada. Inclua embalagem, talher e sacola.</p>
+<div class="fl"><div class="card"><h3 class="st">Composição do prato</h3><p class="note">Use as preparações em gramas prontas e os insumos na unidade cadastrada. Inclua embalagem, talher e sacola.</p>
 <p class="note warnc" data-miss="${f.id}" hidden>Algum componente está sem custo: confira o preço do insumo ou o rendimento da preparação.</p>
 <div><table class="stack"><thead><tr><th>Componente</th><th class="r">Qtd</th><th>Un.</th><th class="r">Custo/un.</th><th class="r">Custo</th><th></th></tr></thead><tbody>
 ${f.itens.map((it,i)=>`<tr><td><select class="inp" aria-label="Componente" data-k="fr|${f.id}|${i}|ref">${optsComp(it.ref)}</select></td><td style="width:6.5em"><input class="inp num" inputmode="decimal" aria-label="Quantidade" data-k="fr|${f.id}|${i}|qtd" value="${nstr(it.qtd)}"></td><td class="u">${esc(unitName(it.ref))}</td><td class="o" data-o="fr|${f.id}|${i}|u"></td><td class="o" data-o="fr|${f.id}|${i}|t"></td><td style="width:44px"><button class="x" data-act="delFR" data-id="${f.id}" data-i="${i}" aria-label="Remover componente">×</button></td></tr>`).join('')}
 </tbody></table></div><div class="acts" style="margin-top:12px"><button class="btn ghost sm" data-act="addFR" data-id="${f.id}">+ Componente</button></div>
 <hr class="sep" style="margin:18px 0 12px"><h3 class="st">O que pesa mais no custo</h3><div class="comp" data-comp="${f.id}"></div></div>
-<div class="side"><div class="card"><small class="note">Custo direto da marmita</small><div class="big" data-o="fi|${f.id}|custo"></div>
+<div class="side"><div class="card"><small class="note">Custo direto do prato</small><div class="big" data-o="fi|${f.id}|custo"></div>
 <div class="bar" data-bar="${f.id}" style="margin-top:14px"><i class="c"></i><i class="t"></i><i class="y"></i><i class="m"></i></div><p class="split" data-split="${f.id}" style="margin-top:8px"></p>
-<div class="rows"><div><span>Custo direto % do preço</span><b data-o="fi|${f.id}|pct"></b></div><div><span>Sobra por marmita</span><b data-o="fi|${f.id}|mc"></b></div><div><span>Margem de contribuição</span><b data-o="fi|${f.id}|mcp"></b></div><div><span>Preço mínimo (sobra zero)</span><b data-o="fi|${f.id}|min"></b></div><div class="acc"><span>Preço sugerido</span><b data-o="fi|${f.id}|sug"></b></div><div><span>Situação</span><span class="pill" data-st="${f.id}"></span></div></div>
+<div class="rows"><div><span>Custo direto % do preço</span><b data-o="fi|${f.id}|pct"></b></div><div><span>Sobra por prato</span><b data-o="fi|${f.id}|mc"></b></div><div><span>Margem de contribuição</span><b data-o="fi|${f.id}|mcp"></b></div><div><span>Preço mínimo (sobra zero)</span><b data-o="fi|${f.id}|min"></b></div><div class="acc"><span>Preço sugerido</span><b data-o="fi|${f.id}|sug"></b></div><div><span>Situação</span><span class="pill" data-st="${f.id}"></span></div></div>
 <p class="note" style="margin-top:10px" data-o="canal|"></p></div>
 <div class="card sim"><h3>E se eu cobrar…</h3><div class="big" id="simP" style="margin-top:8px"></div><input type="range" id="sim" min="${lo}" max="${hi}" step="0.5" value="${f.preco||o.sug||lo}" aria-label="Simular preço"><p id="simR"></p><p id="simV" style="margin-top:6px;color:#fff;font-weight:600"></p><button class="btn sm" data-act="useSim" data-id="${f.id}">Usar este preço</button></div></div></div>`},
 
@@ -396,14 +452,14 @@ ${S.par.canais.map(c=>`<div class="crow"><div class="fld"><label>Canal</label><i
 <button class="btn ghost sm" data-act="newC">+ Canal</button>
 <p class="note">Taxas de exemplo: use a do contrato da maquininha e do aplicativo de cada restaurante.</p></div>
 <div class="card"><h3 class="st">Guardar e levar os dados</h3>
-<p class="note">Tudo fica salvo neste navegador, neste aparelho. Para trocar de aparelho ou mandar para o contador, copie o backup e cole em Importar.</p>
+<p class="note">${LOGADO?(ADM?'Tudo fica salvo na conta deste cliente. Ele vê as suas alterações quando abrir a ficha.':'Tudo fica salvo na sua conta. É só entrar com o seu CNPJ em qualquer aparelho. O escritório também vê a sua ficha, para ajudar no preço e no custo.'):'Você está sem login: tudo fica só neste navegador. Entre na Área do cliente para salvar na sua conta.'}</p>
 <div class="acts"><button class="btn sm" data-act="cpCSV">Copiar para Excel</button><button class="btn ghost sm" data-act="cpJSON">Copiar backup</button><button class="btn ghost sm" data-act="imp">Importar backup</button></div>
 <div class="acts" id="dlRow" hidden><button class="btn ghost sm" data-act="dlCSV">Baixar planilha (.csv)</button><button class="btn ghost sm" data-act="dlJSON">Baixar backup</button></div>
 <hr class="sep"><div class="acts"><button class="btn ghost sm" data-act="reset">Restaurar exemplo</button><button class="btn ghost sm" data-act="clear">Começar do zero</button></div></div>
 <div class="card"><h3 class="st">Como ler os números</h3><dl class="help">
-<dt>Custo direto</dt><dd>Ingredientes + embalagem de cada marmita. Não inclui aluguel, gás, energia nem folha.</dd>
+<dt>Custo direto</dt><dd>Ingredientes + embalagem de cado prato. Não inclui aluguel, gás, energia nem folha.</dd>
 <dt>Rendimento e fator de cocção</dt><dd>Peso do lote pronto ÷ peso cru. O arroz cresce (acima de 1), a carne encolhe (abaixo de 1). Pese sempre na balança.</dd>
-<dt>Sobra por marmita</dt><dd>Preço − custo direto − impostos − taxa do canal. É a margem de contribuição: o que paga as despesas fixas e vira lucro.</dd>
+<dt>Sobra por prato</dt><dd>Preço − custo direto − impostos − taxa do canal. É a margem de contribuição: o que paga as despesas fixas e vira lucro.</dd>
 <dt>Preço mínimo</dt><dd>Custo direto ÷ (1 − impostos − taxa). Abaixo dele, cada venda dá prejuízo.</dd>
 <dt>Preço sugerido</dt><dd>Custo direto ÷ (1 − impostos − taxa − margem desejada).</dd></dl></div></div>`}
 };
@@ -425,12 +481,12 @@ function setK(k,el){const a=k.split('|'),v=el.value,N=['preco','qtd','rend','fc'
   if(a[0]==='fr'||a[0]==='pr'){const it=o.itens[+a[2]];if(!it)return;it[a[3]]=a[3]==='qtd'?num(v):v;return}
   o[a[2]]=N.includes(a[2])?num(v):v;
 }
-const changed=()=>{if(S.exemplo){S.exemplo=false;document.querySelectorAll('.sample').forEach(e=>e.remove())}save()};
+const changed=k=>{if(S.exemplo&&!/^(nome|par|can)(\||$)/.test(k||'')){S.exemplo=false;document.querySelectorAll('.sample').forEach(e=>e.remove())}save()};
 
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='sim'){sim();return}
   if(t.id==='q'){const q=t.value.trim().toLowerCase();document.querySelectorAll('tr[data-name]').forEach(r=>r.hidden=q&&!r.dataset.name.includes(q));return}
-  const k=t.dataset.k;if(!k||t.tagName==='SELECT')return;snap();setK(k,t);changed();
+  const k=t.dataset.k;if(!k||t.tagName==='SELECT')return;snap();setK(k,t);changed(k);
   if(k.startsWith('can|')&&k.endsWith('|nome'))$('#chanSeg').innerHTML=S.par.canais.map(c=>`<button data-act="chan" data-id="${c.id}" aria-pressed="${c.id===S.par.canal}">${esc(c.nome||'Canal')}</button>`).join('');
   outputs()});
 document.addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT'||!t.dataset.k)return;snap(true);setK(t.dataset.k,t);changed();render()});
@@ -448,9 +504,9 @@ const csvNum=v=>v==null||!isFinite(v)?'':String(+v.toFixed(4)).replace('.',',');
 const csvTxt=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
 function toCSV(){const D=calc(),L=[];
   L.push(csvTxt('Ficha técnica · '+(S.nome||'Restaurante')+' · canal '+canal().nome));L.push('');
-  L.push(['Marmita','Preço de venda','Custo direto','Custo direto %','Sobra por marmita','Margem %','Preço mínimo','Preço sugerido','Situação'].map(csvTxt).join(';'));
+  L.push(['Prato','Preço de venda','Custo direto','Custo direto %','Sobra por prato','Margem %','Preço mínimo','Preço sugerido','Situação'].map(csvTxt).join(';'));
   for(const f of S.fichas){const o=D.fi[f.id];L.push([csvTxt(f.nome),csvNum(f.preco),csvNum(o.custo),csvNum(o.pct),csvNum(o.mc),csvNum(o.mcp),csvNum(o.min),csvNum(o.sug),csvTxt(o.st[0])].join(';'))}
-  L.push('');L.push(['Marmita','Componente','Qtd','Un.','Custo/un.','Custo'].map(csvTxt).join(';'));
+  L.push('');L.push(['Prato','Componente','Qtd','Un.','Custo/un.','Custo'].map(csvTxt).join(';'));
   for(const f of S.fichas){const o=D.fi[f.id];f.itens.forEach((it,i)=>L.push([csvTxt(f.nome),csvTxt(refName(it.ref)),csvNum(it.qtd),csvTxt(unitName(it.ref)),csvNum(o.rows[i].u),csvNum(o.rows[i].t)].join(';')))}
   L.push('');L.push(['Preparação','Ingrediente','Qtd no lote','Un.','Custo','Rendimento (g)','Custo por g pronto'].map(csvTxt).join(';'));
   for(const p of S.preps)p.itens.forEach(it=>{const u=D.ic[it.ref];L.push([csvTxt(p.nome),csvTxt(refName('i:'+it.ref)),csvNum(it.qtd),csvTxt(unitName('i:'+it.ref)),csvNum(u!=null&&it.qtd!=null?u*it.qtd:null),csvNum(p.rend),csvNum(D.pi[p.id].cg)].join(';'))});
@@ -459,9 +515,9 @@ function toCSV(){const D=calc(),L=[];
   return L.join('\n')}
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){modal('Copie o texto abaixo',`<textarea class="inp" rows="8" readonly>${esc(txt)}</textarea>`,[{t:'Fechar'}])}}
 async function down(name,data,type){if(!dl)return;try{await dl.save({filename:name,data:new Blob([data],{type})});toast('Arquivo pronto.')}catch(e){toast('O download não foi concluído.')}}
-const fname=()=>'ficha-tecnica-'+((S.nome||'marmitaria').toLowerCase().normalize('NFD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')||'marmitaria');
+const fname=()=>'ficha-tecnica-'+((S.nome||'cardapio').toLowerCase().normalize('NFD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')||'cardapio');
 
-const blankF=()=>({id:uid(),nome:'Nova marmita',preco:null,itens:[{ref:'',qtd:null}]});
+const blankF=()=>({id:uid(),nome:'Novo prato',preco:null,itens:[{ref:'',qtd:null}]});
 const A={
   open:b=>{cur=b.dataset.id;tab='ficha';render();scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'})},
   pick:b=>{cur=b.dataset.id;render()},
@@ -494,7 +550,7 @@ document.addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if
   const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b)});
 document.addEventListener('change',e=>{if(e.target.id!=='impF')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#impT').value=t})});
 
-render();
+abre();
 
 }
 </script>
