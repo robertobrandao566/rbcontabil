@@ -464,6 +464,44 @@ body.app .foot{display:none}
 .bloco-tit b{font:700 16px var(--f-head);color:var(--white);letter-spacing:-.01em}
 .bloco-tit small{font-size:12.5px;color:var(--muted);text-align:right}
 .sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* ===== v12 · entrada ===== */
+.lg-ondas{display:none}
+body:not(.app){background:#FBF9F6;min-height:100dvh}
+/* no app instalado do iPhone a hora aparece em branco: faixa escura só atrás dela */
+body:not(.app)::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1D1B19;z-index:5}
+body:not(.app) .brandbar,body:not(.app) .foot,body:not(.app) .fab{display:none}
+body:not(.app) .wrap{max-width:452px;padding:calc(clamp(34px,8vh,76px) + env(safe-area-inset-top,0px)) 26px calc(22px + env(safe-area-inset-bottom,0px))}
+body:not(.app) .lg-ondas{display:block;position:fixed;left:0;right:0;bottom:0;width:100%;height:38vh;z-index:0;pointer-events:none}
+#telaAcesso{flex:1;gap:0}
+.lg-marca{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;margin-bottom:clamp(30px,6vh,54px)}
+.lg-marca .logo{width:50px;height:58px;flex:none}
+.lg-marca b{display:block;font:800 33px/.98 var(--f-head);letter-spacing:-.04em;color:#1D1B19}
+.lg-marca b span{display:block;color:var(--orange)}
+#telaAcesso .tabs{display:flex;gap:24px;background:none;border:0;border-radius:0;padding:0;margin-bottom:26px}
+#telaAcesso .tabs button{border-radius:0;padding:6px 0 8px;min-height:40px;font:700 17px/1.2 var(--f-head);color:var(--muted);background:none;box-shadow:none;border-bottom:3px solid transparent}
+#telaAcesso .tabs button[aria-selected="true"]{color:#1D1B19;border-bottom-color:var(--orange)}
+#telaAcesso form{display:flex;flex-direction:column;gap:18px}
+#telaAcesso div.f{display:flex;flex-direction:column;gap:7px}
+#telaAcesso label.f{gap:7px;font-size:14.5px;font-weight:600;color:#4A443F}
+#telaAcesso input,#telaAcesso select{width:100%;height:54px;border-radius:13px;border:1.5px solid #DDD6CE;background:#fff;padding:0 16px;font-size:16px;font-weight:500}
+#telaAcesso input:focus,#telaAcesso select:focus{border-color:var(--orange);outline:3px solid rgba(228,87,46,.18);outline-offset:0}
+.lg-campo{position:relative;display:block}
+#telaAcesso .lg-campo input{padding-right:54px}
+.lg-campo svg{width:23px;height:23px;fill:none;stroke:#6B625B;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.lg-campo>svg{position:absolute;right:16px;top:15px;pointer-events:none}
+.lg-olho{position:absolute;right:4px;top:4px;width:46px;height:46px;display:grid;place-items:center;border:0;background:none;border-radius:10px;cursor:pointer}
+.lg-olho[aria-pressed="false"] .risco{display:none}
+#telaAcesso .btn.primary{height:54px;padding:0 18px;border-radius:13px;background:#CC4720;border-color:#CC4720;color:#fff;font-size:16px;font-weight:700;margin-top:4px}
+#telaAcesso .btn.primary:hover{background:#B5401C;border-color:#B5401C}
+#telaAcesso .link{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;min-height:40px;font:700 14.5px var(--f-body);color:var(--peach);text-decoration:none}
+#telaAcesso .link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#telaAcesso #txtEsqueci{font-size:14px;line-height:1.5;color:#4A443F;margin-top:-10px}
+.lg-pe{margin-top:auto;padding-top:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.lg-pe b{display:block;color:#35312D;font-weight:700}
+.lg-pe a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:14px;color:#1F7A4D;text-decoration:none}
+.lg-pe a svg{width:19px;height:19px;fill:currentColor}
+@media(max-width:350px){.lg-marca b{font-size:28px}}
 </style>
 </head>
 <body>
@@ -474,24 +512,25 @@ body.app .foot{display:none}
   </div>
 </header>
 
+<svg class="lg-ondas" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C78 34 138 44 206 104s128 66 194 22V260H0z" fill="#F6EFE7"/><path d="M0 176c84-44 150-26 214 8s124 28 186-16v92H0z" fill="#F1E5DA"/></svg>
 <div class="deco" aria-hidden="true"><i></i><i></i></div>
 
 <main class="wrap">
 
   <!-- Acesso -->
   <section class="sec" id="telaAcesso">
-    <div class="sec-head"><div><span class="eyebrow">Área do cliente</span><h2>Seus documentos, guias e pedidos num só lugar</h2></div></div>
-    <div class="card">
+    <a class="lg-marca" href="https://menucontabil.net.br/" target="_blank" rel="noopener" aria-label="Menu Contabilidade, abrir o site"><svg class="logo" viewBox="-24 0 216 215" aria-hidden="true"><path d="M0 26a26 26 0 0 1 26-26h116a26 26 0 0 1 26 26v171l-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18-16.8-18-16.8 18L0 197z" fill="#E4572E"/><polyline points="25,140 25,64 60,108 95,64 98,98" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,128 94,150 144,97" fill="none" stroke="#FFF8F0" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg><b>menu<span>contabilidade</span></b></a>
+    <div>
       <div class="tabs" role="tablist">
-        <button role="tab" id="tabEntrar" aria-selected="true">Entrar</button>
+        <button role="tab" id="tabEntrar" aria-selected="true">Login</button>
         <button role="tab" id="tabCadastrar" aria-selected="false">Criar cadastro</button>
       </div>
       <form id="formEntrar">
-        <label class="f" for="lCnpj">CNPJ<input id="lCnpj" inputmode="numeric" autocomplete="username" placeholder="00.000.000/0000-00" required></label>
-        <label class="f" for="lSenha">Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+        <div class="f"><label class="f" for="lCnpj">CNPJ</label><span class="lg-campo"><input id="lCnpj" inputmode="numeric" autocomplete="username" placeholder="00.000.000/0000-00" required><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></span></div>
+        <div class="f"><label class="f" for="lSenha">Senha</label><span class="lg-campo"><input id="lSenha" type="password" autocomplete="current-password" placeholder="Sua senha" required><button class="lg-olho" id="lOlho" type="button" aria-label="Mostrar a senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></span></div>
         <div class="msg" id="erroEntrar" hidden></div>
         <button class="btn primary" type="submit">Entrar</button>
-        <button class="link" type="button" id="btnEsqueci">Esqueci minha senha</button>
+        <button class="link" type="button" id="btnEsqueci" aria-expanded="false" aria-controls="txtEsqueci">Recuperar senha <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <p class="fine" id="txtEsqueci" hidden>Fale com o escritório pelo WhatsApp. Liberamos a troca e, no próximo acesso, a senha que você digitar passa a ser a nova.</p>
       </form>
       <form id="formCadastrar" hidden>
@@ -513,6 +552,7 @@ body.app .foot{display:none}
         <p class="fine">Seus dados ficam com a Menu Contabilidade e são usados só para a prestação do serviço contábil.</p>
       </form>
     </div>
+    <div class="lg-pe"><span><b>Contabilidade para Food Service</b>Roberto Brandão · CRC/CE 30161/O-7</span><a id="waLogin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a></div>
   </section>
 
   <!-- Painel do cliente -->
@@ -725,7 +765,7 @@ function linkWhats(){
   const quem = sessao ? ('Sou ' + sessao.nome + ' (CNPJ ' + sessao.cnpj + '). ') : '';
   return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! ' + quem + 'Vim pelo app da Menu Contabilidade.');
 }
-function atualizaWhats(){ ['waTop','waAction','waFab'].forEach(id => { if($(id)) $(id).href = linkWhats(); }); }
+function atualizaWhats(){ ['waTop','waAction','waFab','waLogin'].forEach(id => { if($(id)) $(id).href = linkWhats(); }); }
 atualizaWhats();
 
 /* Máscara de CNPJ */
@@ -790,7 +830,8 @@ function aba(qual){
 }
 $('tabEntrar').onclick=()=>aba('entrar');
 $('tabCadastrar').onclick=()=>aba('cadastrar');
-$('btnEsqueci').onclick=()=>$('txtEsqueci').hidden=false;
+$('btnEsqueci').onclick=()=>{ const t=$('txtEsqueci'); t.hidden=!t.hidden; $('btnEsqueci').setAttribute('aria-expanded',!t.hidden); };
+$('lOlho').onclick=()=>{ const s=$('lSenha'), ver=s.type==='password'; s.type=ver?'text':'password'; $('lOlho').setAttribute('aria-pressed',ver); $('lOlho').setAttribute('aria-label',ver?'Esconder a senha':'Mostrar a senha'); };
 
 $('formEntrar').addEventListener('submit', async e=>{
   e.preventDefault(); erro('erroEntrar','');
